@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chambe AirBnB</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart-fill me-2"></i>Chambe AirBnB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-building me-1"></i>Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-light py-5">
+        <div class="container text-center">
+            <h1 class="display-4">Welcome to Your Home Away from Home</h1>
+            <p class="lead">Book your stay at our AirBnB in Lilongwe or Blantyre</p>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-search-heart me-2"></i>Find Your Stay</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="searchForm">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="checkIn" class="form-label"><i class="bi bi-calendar-check me-1"></i>Check-in Date</label>
+                                    <input type="date" class="form-control" id="checkIn" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="checkOut" class="form-label"><i class="bi bi-calendar-x me-1"></i>Check-out Date</label>
+                                    <input type="date" class="form-control" id="checkOut" required>
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label for="guests" class="form-label"><i class="bi bi-people-fill me-1"></i>Guests</label>
+                                    <select class="form-select" id="guests">
+                                        <option value="1">1</option>
+                                        <option value="2" selected>2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label for="property" class="form-label"><i class="bi bi-building me-1"></i>Property</label>
+                                    <select class="form-select" id="property">
+                                        <option value="all">All Properties</option>
+                                        <option value="1">Lilongwe Area 6</option>
+                                        <option value="2">Lilongwe Area 47</option>
+                                        <option value="3">Blantyre Namiwawa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-check-circle me-2"></i>Check Availability
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Properties Showcase -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Our Properties</h2>
+        <div class="row">
+            <!-- Lilongwe Area 6 Hotel -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="images/Lilongwearea6front.png" 
+                         class="card-img-top" 
+                         alt="Lilongwe Area 6 Hotel"
+                         onerror="this.src='https://via.placeholder.com/300x200?text=Area+6+Hotel'"
+                         style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Lilongwe Area 6 Hotel</h5>
+                        <p class="card-text">Conveniently located in Area 6, close to Parliament and City Centre. Ideal for business travellers.</p>
+                        <p class="text-success"><small><i class="bi bi-geo-alt-fill"></i> Area 6, Lilongwe</small></p>
+                        <a href="rooms.html?property=1" class="btn btn-outline-success">
+                            <i class="bi bi-door-open me-1"></i>View Rooms
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lilongwe Area 47 Sector 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="images/Lilongwearea47front.png" 
+                         class="card-img-top" 
+                         alt="Lilongwe Area 47 Sector 1"
+                         onerror="this.src='https://via.placeholder.com/300x200?text=Area+47+Hotel'"
+                         style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Lilongwe Area 47 Hotel</h5>
+                        <p class="card-text">Modern hotel in the growing Area 47 residential and commercial district. Free parking and restaurant on site.</p>
+                        <p class="text-success"><small><i class="bi bi-geo-alt-fill"></i> Area 47 Sector 1, Lilongwe</small></p>
+                        <a href="rooms.html?property=2" class="btn btn-outline-success">
+                            <i class="bi bi-door-open me-1"></i>View Rooms
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blantyre Namiwawa Lodge -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="images/Blantyrenamiwawa.png" 
+                         class="card-img-top" 
+                         alt="Blantyre Namiwawa Lodge"
+                         onerror="this.src='https://via.placeholder.com/300x200?text=Namiwawa+Lodge'"
+                         style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Blantyre Namiwawa Lodge</h5>
+                        <p class="card-text">Peaceful lodge in the Namiwawa residential area. Close to Blantyre city centre and major businesses.</p>
+                        <p class="text-success"><small><i class="bi bi-geo-alt-fill"></i> Namiwawa, Blantyre</small></p>
+                        <a href="rooms.html?property=3" class="btn btn-outline-success">
+                            <i class="bi bi-door-open me-1"></i>View Rooms
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">
+                <i class="bi bi-c-circle me-1"></i>2026 Chambe AirBnB. 
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Date validation script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for date inputs (today)
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${year}-${month}-${day}`;
+            
+            const checkIn = document.getElementById('checkIn');
+            const checkOut = document.getElementById('checkOut');
+            
+            if (checkIn) {
+                checkIn.min = todayStr;
+                checkIn.value = todayStr;
+            }
+            
+            if (checkOut) {
+                // Set default check-out to tomorrow
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 3);
+                const tomorrowYear = tomorrow.getFullYear();
+                const tomorrowMonth = String(tomorrow.getMonth() + 1).padStart(2, '0');
+                const tomorrowDay = String(tomorrow.getDate()).padStart(2, '0');
+                const tomorrowStr = `${tomorrowYear}-${tomorrowMonth}-${tomorrowDay}`;
+                
+                checkOut.min = tomorrowStr;
+                checkOut.value = tomorrowStr;
+            }
+            
+            // Update check-out min when check-in changes
+            if (checkIn && checkOut) {
+                checkIn.addEventListener('change', function() {
+                    const selectedDate = new Date(this.value);
+                    const nextDay = new Date(selectedDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    
+                    const nextYear = nextDay.getFullYear();
+                    const nextMonth = String(nextDay.getMonth() + 1).padStart(2, '0');
+                    const nextDayStr = String(nextDay.getDate()).padStart(2, '0');
+                    
+                    checkOut.min = `${nextYear}-${nextMonth}-${nextDayStr}`;
+                    
+                    if (new Date(checkOut.value) <= new Date(this.value)) {
+                        checkOut.value = `${nextYear}-${nextMonth}-${nextDayStr}`;
+                    }
+                });
+            }
+            
+            // Handle search form submission
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const checkIn = document.getElementById('checkIn').value;
+                    const checkOut = document.getElementById('checkOut').value;
+                    const guests = document.getElementById('guests').value;
+                    const property = document.getElementById('property').value;
+                    
+                    // Redirect to rooms page with query parameters
+                    window.location.href = `rooms.html?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}&property=${property}`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

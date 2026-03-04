@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Chambe Airbnb</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- DataTables for better tables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #2c7a4d 0%, #1e5e3a 100%);
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 25px;
+        }
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #2c7a4d;
+        }
+        .booking-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .status-confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status-completed {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .table-hover tbody tr:hover {
+            background-color: rgba(44, 122, 77, 0.05);
+            cursor: pointer;
+        }
+        .refresh-btn {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .refresh-btn:hover {
+            transform: rotate(90deg);
+            color: #2c7a4d;
+        }
+        /* Remove sorting arrows from table headers */
+        table.dataTable thead th {
+            border-bottom: 2px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+        table.dataTable thead .sorting:before,
+        table.dataTable thead .sorting:after,
+        table.dataTable thead .sorting_asc:before,
+        table.dataTable thead .sorting_asc:after,
+        table.dataTable thead .sorting_desc:before,
+        table.dataTable thead .sorting_desc:after {
+            display: none !important;
+        }
+        table.dataTable thead th {
+            background-image: none !important;
+        }
+        /* Simple header styling */
+        .table thead th {
+            font-weight: 600;
+            color: #495057;
+            border-top: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Header -->
+    <div class="admin-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="bi bi-building me-2"></i>
+                    Chambe Airbnb - Manage Bookings
+                </h4>
+                <div>
+                    <a href="index.html" class="btn btn-light btn-sm me-2" target="_blank">
+                        <i class="bi bi-box-arrow-up-right"></i> View Site
+                    </a>
+                    <span class="text-white-50 small" id="lastUpdated"></span>
+                    <i class="bi bi-arrow-clockwise refresh-btn ms-2 fs-5" onclick="refreshData()"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <!-- Simple Filters -->
+        <div class="filter-section">
+            <div class="row align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-bold"><i class="bi bi-building me-1 text-success"></i>Filter by Property</label>
+                    <select class="form-select" id="propertyFilter" onchange="applyFilters()">
+                        <option value="all">All Properties</option>
+                        <!-- Populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label fw-bold"><i class="bi bi-tag me-1 text-success"></i>Filter by Status</label>
+                    <select class="form-select" id="statusFilter" onchange="applyFilters()">
+                        <option value="all">All Status</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="card shadow">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-table me-2"></i>All Bookings</h5>
+                <button class="btn btn-sm btn-light" onclick="exportToCSV()">
+                    <i class="bi bi-download"></i> Export CSV
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="bookingsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Reference</th>
+                                <th>Guest</th>
+                                <th>Property</th>
+                                <th>Room</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Nights</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <tr>
+                                <td colspan="10" class="text-center py-5">
+                                    <div class="spinner-border text-success" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Loading bookings...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Detail Modal -->
+    <div class="modal fade" id="bookingDetailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-receipt me-2"></i>
+                        Booking Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookingDetailContent">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    
+    <script>
+        // Global variables
+        let allBookings = [];
+        let allProperties = [];
+        let bookingsTable;
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProperties();
+            loadAllBookings();
+            updateLastUpdated();
+        });
+
+        // Load all bookings
+        async function loadAllBookings() {
+            try {
+                const response = await fetch('http://localhost:5000/api/admin/bookings');
+                if (!response.ok) throw new Error('Failed to fetch bookings');
+                
+                const data = await response.json();
+                if (data.success) {
+                    allBookings = data.bookings;
+                    displayBookings(allBookings);
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                // Fallback to showing existing data
+            }
+        }
+
+        // Load properties for filter
+        async function loadProperties() {
+            try {
+                const response = await fetch('http://localhost:5000/api/properties');
+                const data = await response.json();
+                if (data.success) {
+                    allProperties = data.properties;
+                    const select = document.getElementById('propertyFilter');
+                    allProperties.forEach(prop => {
+                        select.innerHTML += `<option value="${prop.id}">${prop.name}</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading properties:', error);
+            }
+        }
+
+        // Display bookings in table
+        function displayBookings(bookings) {
+            const tbody = document.getElementById('bookingsTableBody');
+            
+            if (bookings.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="text-center py-5">
+                            <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
+                            <p class="text-muted">No bookings found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            bookings.forEach(booking => {
+                const statusClass = booking.status === 'confirmed' ? 'status-confirmed' :
+                                   booking.status === 'cancelled' ? 'status-cancelled' : 'status-completed';
+                
+                html += `
+                    <tr onclick="viewBookingDetails('${booking.booking_reference}')">
+                        <td><strong class="text-success">${booking.booking_reference}</strong></td>
+                        <td>${booking.guest_name}</td>
+                        <td>${booking.property_name}</td>
+                        <td>${booking.room_type.charAt(0).toUpperCase() + booking.room_type.slice(1)}</td>
+                        <td>${formatDate(booking.check_in)}</td>
+                        <td>${formatDate(booking.check_out)}</td>
+                        <td><span class="badge bg-secondary">${booking.nights || calculateNights(booking.check_in, booking.check_out)}</span></td>
+                        <td><strong>${formatCurrency(booking.total_price)}</strong></td>
+                        <td><span class="booking-status ${statusClass}">${booking.status}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-success" onclick="viewBookingDetails('${booking.booking_reference}'); event.stopPropagation();">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            
+            // Initialize or update DataTable with sorting disabled
+            if (bookingsTable) {
+                bookingsTable.destroy();
+            }
+            
+            // Initialize DataTable with no sorting
+            bookingsTable = $('#bookingsTable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: false,  // This disables sorting completely
+                info: true,
+                lengthChange: true,
+                pageLength: 10,
+                language: {
+                    search: "<i class='bi bi-search'></i> Search:",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        }
+
+        // View booking details
+        async function viewBookingDetails(reference) {
+            const modalContent = document.getElementById('bookingDetailContent');
+            modalContent.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('bookingDetailModal'));
+            modal.show();
+            
+            try {
+                const response = await fetch(`http://localhost:5000/api/bookings/${reference}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const booking = data.booking;
+                    
+                    modalContent.innerHTML = `
+                        <div class="text-center mb-4">
+                            <h6 class="text-success">Booking Reference</h6>
+                            <h5 class="fw-bold">${booking.booking_reference}</h5>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <p class="mb-1 text-muted">Guest</p>
+                                <p class="fw-bold">${booking.guest_name}</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-1 text-muted">Contact</p>
+                                <p class="mb-0">${booking.email || 'N/A'}</p>
+                                <p>${booking.phone || 'N/A'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <p class="mb-1 text-muted">Property</p>
+                                <p class="fw-bold">${booking.property_name}</p>
+                                <p>${booking.room_type} Room</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-1 text-muted">Duration</p>
+                                <p>${formatDate(booking.check_in)} - ${formatDate(booking.check_out)}</p>
+                                <p><span class="badge bg-secondary">${booking.nights || calculateNights(booking.check_in, booking.check_out)} nights</span></p>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h6 mb-0">Total Amount:</span>
+                            <span class="h5 text-success mb-0">${formatCurrency(booking.total_price)}</span>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <span class="booking-status ${booking.status === 'confirmed' ? 'status-confirmed' : 'status-cancelled'}">${booking.status}</span>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error fetching booking details:', error);
+                modalContent.innerHTML = `
+                    <div class="alert alert-warning mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Could not load booking details
+                    </div>
+                `;
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const property = document.getElementById('propertyFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            
+            let filtered = [...allBookings];
+            
+            if (property !== 'all') {
+                filtered = filtered.filter(b => b.property_id == property);
+            }
+            
+            if (status !== 'all') {
+                filtered = filtered.filter(b => b.status === status);
+            }
+            
+            displayBookings(filtered);
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('propertyFilter').value = 'all';
+            document.getElementById('statusFilter').value = 'all';
+            displayBookings(allBookings);
+        }
+
+        // Refresh data
+        function refreshData() {
+            loadAllBookings();
+            updateLastUpdated();
+        }
+
+        // Update last updated timestamp
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = 
+                'Updated: ' + now.toLocaleTimeString();
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            const headers = ['Reference', 'Guest', 'Property', 'Room', 'Check In', 'Check Out', 'Nights', 'Total', 'Status'];
+            const rows = allBookings.map(b => [
+                b.booking_reference,
+                b.guest_name,
+                b.property_name,
+                b.room_type,
+                formatDate(b.check_in),
+                formatDate(b.check_out),
+                b.nights || calculateNights(b.check_in, b.check_out),
+                b.total_price,
+                b.status
+            ]);
+            
+            let csv = headers.join(',') + '\n';
+            rows.forEach(row => {
+                csv += row.join(',') + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bookings.csv';
+            a.click();
+        }
+
+        // Helper functions
+        function calculateNights(checkIn, checkOut) {
+            if (!checkIn || !checkOut) return 1;
+            const start = new Date(checkIn);
+            const end = new Date(checkOut);
+            return Math.round((end - start) / (1000 * 60 * 60 * 24));
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        function formatCurrency(amount) {
+            return 'MWK ' + Number(amount).toLocaleString();
+        }
+    </script>
+</body>
+</html>

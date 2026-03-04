@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Booking - Chambe Airbnb</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart-fill me-2"></i>Chambe Airbnb
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-building me-1"></i>Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                <li class="breadcrumb-item"><a href="#" id="roomsBreadcrumb"><i class="bi bi-door-open me-1"></i>Available Rooms</a></li>
+                <li class="breadcrumb-item active"><i class="bi bi-pencil-square me-1"></i>Booking Details</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <!-- Booking Summary Card -->
+            <div class="col-md-5 mb-4">
+                <div class="card shadow sticky-top" style="top: 20px;">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-receipt me-2"></i>Your Booking Summary</h4>
+                    </div>
+                    <div class="card-body" id="bookingSummary">
+                        <!-- Populated by JavaScript -->
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading booking details...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guest Details Form -->
+            <div class="col-md-7">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>Guest Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="bookingForm">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">
+                                    <i class="bi bi-person-circle me-1 text-success"></i>Full Name *
+                                </label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">
+                                        <i class="bi bi-envelope me-1 text-success"></i>Email Address *
+                                    </label>
+                                    <input type="email" class="form-control" id="email" placeholder="your@email.com" required>
+                                    <div class="form-text">
+                                        <i class="bi bi-info-circle me-1"></i>Booking confirmation will be sent here
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">
+                                        <i class="bi bi-telephone me-1 text-success"></i>Phone Number *
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+265 888 123 456" required>
+                                    <div class="form-text">
+                                        <i class="bi bi-info-circle me-1"></i>For urgent contact
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="specialRequests" class="form-label">
+                                    <i class="bi bi-chat-text me-1 text-success"></i>Special Requests (Optional)
+                                </label>
+                                <textarea class="form-control" id="specialRequests" rows="3" 
+                                    placeholder="Any special requirements? Let us know..."></textarea>
+                            </div>
+                            
+                            <hr>
+                            
+                            <h5 class="text-success">
+                                <i class="bi bi-file-text me-2"></i>Booking Terms
+                            </h5>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="termsAgree" required>
+                                <label class="form-check-label" for="termsAgree">
+                                    I agree to the <a href="#" class="text-success">cancellation policy</a> and 
+                                    <a href="#" class="text-success">terms of service</a>
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg" id="confirmBookingBtn">
+                                    <i class="bi bi-check-circle me-2"></i>Confirm Booking
+                                </button>
+                                <a href="#" id="cancelBtn" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">
+                <i class="bi bi-c-circle me-1"></i>2026 Chambe Airbnb. 
+                                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
